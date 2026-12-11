@@ -30,6 +30,8 @@ const (
 	PaymentProcessing              = 400_02_102 // 訂單款項處理中
 	PaymentFailed                  = 400_02_103 // 訂單款項付款失敗
 	NoUnPayOrderLineItem           = 400_02_104 //無可付款訂單
+	LineItemNotRefundable          = 400_02_105 // 款項不可退款
+	RefundAmountExceeded           = 400_02_106 // 退款金額超過可退金額
 	OrderStatusInvalid             = 400_02_201 // 訂單狀態限制不可操作
 	NoUnpaidOrderLineItemOrDeposit = 400_02_300 // 無須付款費用項目或押金項目
 
@@ -112,8 +114,9 @@ const (
 	// ResourceNotFound = 404_0001 // 找不到資源
 
 	// 409 status code from here
-	Conflict               = 409_00_00  // 衝突
-	PaymentProcessConflict = 409_14_001 // 該訂單的付款工作已被其他進程捕獲
+	Conflict                = 409_00_00  // 衝突
+	PaymentProcessConflict  = 409_14_001 // 該訂單的付款工作已被其他進程捕獲
+	LineItemAlreadyRefunded = 409_14_002 // 款項已退款（每個款項 × 交易限退一次）
 
 	// Customer
 	MobileAlreadyValidated   = 409_01_001 // 用戶手機已通過驗證
@@ -137,6 +140,9 @@ const (
 
 	// 501 status code from here
 	NotImplemented = 501_00_00 // 功能未實現
+
+	// 502 status code from here
+	BadGateway = 502_00_000 // 上游服務無回應
 
 	// 503
 	ServiceUnavailable     = 503_00_000
