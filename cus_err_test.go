@@ -25,6 +25,10 @@ func TestCusCodeHttpCode(t *testing.T) {
 		{"StatusNotFound", NotFound, http.StatusNotFound},
 		{"InternalServerError", InternalServerError, http.StatusInternalServerError},
 		{"NotImplemented", NotImplemented, http.StatusNotImplemented},
+		{"LineItemNotRefundable", LineItemNotRefundable, http.StatusBadRequest},
+		{"RefundAmountExceeded", RefundAmountExceeded, http.StatusBadRequest},
+		{"LineItemAlreadyRefunded", LineItemAlreadyRefunded, http.StatusConflict},
+		{"BadGateway", BadGateway, http.StatusBadGateway},
 		{"InvalidCode", 999_9999, http.StatusInternalServerError},
 	}
 
